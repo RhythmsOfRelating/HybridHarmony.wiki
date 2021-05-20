@@ -56,7 +56,7 @@ The following steps describe a test session using randomly generated data or pre
 and then click **compute** to compute minimum and maximum of the "from file" option. <br /><img src="https://github.com/RhythmsOfRelating/HybridHarmony/blob/master/tutorial/norm4.png"><br /><br /> 
 10. If successful, **Console** should display the following message specifying the connectivity marker ID, info ("RValues"), number of frequency bands, and data shape (n_freq, n_timepoint). Meanwhile, "Min." and "Max." labels in "from file" option should be updated to reflect minimum and maximum computed from the baseline file.
 <br /><img src="https://github.com/RhythmsOfRelating/HybridHarmony/blob/master/tutorial/norm5.png"><br />
-11. Adjust the**weight** slider to determine the overall "Min." and "Max.". The leftmost side means 100% "manual" option and 0% "from file" option; the rightmost side means 0% "manual" option and 100% "from file" option. In case where "from file" option is empty, the slider simply adjusts the "manual" minimum and maximum values. <br /><img src="https://github.com/RhythmsOfRelating/HybridHarmony/blob/master/tutorial/walkthrough6.png"><br />
+11. Adjust the **weight** slider to determine the overall "Min." and "Max.". The leftmost side means 100% "manual" option and 0% "from file" option; the rightmost side means 0% "manual" option and 100% "from file" option. In case where "from file" option is empty, the slider simply adjusts the "manual" minimum and maximum values. <br /><img src="https://github.com/RhythmsOfRelating/HybridHarmony/blob/master/tutorial/walkthrough6.png"><br />
 ## Other options
 12. Checkbox **sending through OSC** determines whether connectivity values are sent through [Open Sound Control](http://opensoundcontrol.org/). **OSC IP address** and **OSC port** are used to transport data.
 13. Checkbox **sending power values** determines whether individual partipants' power values are sent through LSL outlet. Refer to [Recording Data with LabRecorder](#recording-data-with-labrecorder) for output details.
@@ -90,12 +90,23 @@ xdf files recorded from Labrecorder can be read using [pyxdf](https://github.com
   * source_id: [a unique string representing the stream]
   * nominal_srate (see [notes](#Notes)): 0
   * desc
-    *mappings
-      *mapping (see [notes](#Notes)): [a dictionary describing each connection]
+    * mappings
+      * mapping (see [notes](#Notes)): [a dictionary describing each connection]
 * time_stamps: [a vector representing time stamps]
 * time_series: [a matrix of shape (n_timestamps, channel_count)]
 #### Notes
 * *nominal_srate* is zero. This is because Hybrid Harmony output does not have a nominal sampling rate. From experience, it roughly outputs at 3 Hz. 
 * The dictionary structure corresponds to the code in [example](https://github.com/xdf-modules/pyxdf/blob/master/pyxdf/example.py). Accordingly, *mapping* layer can be accessed through stream['info']['desc'][0]['mappings'][0]['mapping'].
-* To recover information about *channel_count*, combine *mapping* and information about frequency bands (not saved in .xdf). 
+* To recover information about *channel_count*, combine *mapping* and frequency bands (not saved here). <br /> For example, if we have three connections in *mapping*: 'from subj_A to subj_B', 'from subj_A to subj_C', 'from subj_B to subj_C', and three frequency bands: theta, alpha, beta, then we should have 9 (3x3) channels. <br /> In order, these channels are: A_to_B_theta, A_to_B_alpha, A_to_B_beta, A_to_C_theta, A_to_C_alpha, A_to_C_beta, B_to_C_theta, B_to_C_alpha, B_to_C_beta.
 ### Power values: Powervals
+* info
+  * name: 'Powervalues'
+  * type: 'Markers'
+  * channel_count (see [notes](#Notes)): [an integer number that equals to n_freq_bands x n_subjects x n_EEG_channel_count]
+  * channel_format: float32
+  * source_id: [a unique string representing the stream]
+  * nominal_srate: 0
+  * desc
+    * subjects: [a list of strings representing subjects' IDs]
+* time_stamps: [a vector representing time stamps]
+* time_series: [a matrix of shape (n_timestamps, channel_count)]
