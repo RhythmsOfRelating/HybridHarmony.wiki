@@ -84,7 +84,7 @@ EEG streams and Hybrid Harmony output can be recorded using [LabRecorder](https:
 3. Modify **Study Root** to change the destination path.
 4. Click **Start**.
 ## Reading data with pyxdf
-xdf files recorded from Labrecorder can be read using [pyxdf](https://github.com/xdf-modules/pyxdf). Each recorded stream is then represented as a python dictionary. Here, we describe the output from Hybrid Harmony using the nested dictionary format according to pyxdf (unimportant dictionary entries are omitted). 
+xdf files recorded from Labrecorder can be read using [pyxdf](https://github.com/xdf-modules/pyxdf). Each recorded stream is then represented as a python dictionary. Here, we describe the output from Hybrid Harmony using the nested dictionary format according to pyxdf (unimportant dictionary entries are omitted). An example using pyxdf can be found [here](https://github.com/xdf-modules/pyxdf/blob/master/pyxdf/example.py).
 ### Connectivity values: *Rvalues*
 * info
   * name: 'Rvalues'
