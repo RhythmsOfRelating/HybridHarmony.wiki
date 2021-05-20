@@ -63,11 +63,11 @@ and then click **compute** to compute minimum and maximum of the "from file" opt
 11. Adjust the **weight** slider to determine the overall "Min." and "Max.". The leftmost side means 100% "manual" option and 0% "from file" option; the rightmost side means 0% "manual" option and 100% "from file" option. In case where "from file" option is empty, the slider simply adjusts the "manual" minimum and maximum values. <br /><img src="https://github.com/RhythmsOfRelating/HybridHarmony/blob/master/tutorial/walkthrough6.png"><br />
 ## Other options
 12. Checkbox **sending through OSC** determines whether connectivity values are sent through [Open Sound Control](http://opensoundcontrol.org/). **OSC IP address** and **OSC port** are used to transport data.
-13. Checkbox **sending power values** determines whether individual partipants' power values are sent through LSL outlet. Refer to [Recording Data with LabRecorder](#recording-data-with-labrecorder) for output details.
+13. Checkbox **sending power values** determines whether individual partipants' power values are sent through LSL outlet. Refer to [Reading data with pyxdf](#reading-data-with-pyxdf) for output details.
 14. Checkbox **Display connectivity values** determines whether to display connectivity values in the box below once the analysis starts.
 <br /><img src="https://github.com/RhythmsOfRelating/HybridHarmony/blob/master/tutorial/add4.png"><br />
 ## Start the session
-15. Click **2.start analysis** to start the analysis. Refer to [Recording Data with LabRecorder](#recording-data-with-labrecorder) for details on the output. **Console** should display the following message, and the right side box should start updating connectivity values. Note that when analysis is running, all fields are non-editable.
+15. Click **2.start analysis** to start the analysis. Refer to [Reading data with pyxdf](#reading-data-with-pyxdf) for details on the output. **Console** should display the following message, and the right side box should start updating connectivity values. Note that when analysis is running, all fields are non-editable.
 <br /><img src="https://github.com/RhythmsOfRelating/HybridHarmony/blob/master/tutorial/add5.png"><br />
 ## Stop the session
 16. click **stop analysis** to stop the analysis. **Console** should display the following message. All fields will become editable again.
