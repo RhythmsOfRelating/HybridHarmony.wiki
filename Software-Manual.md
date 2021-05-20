@@ -81,32 +81,41 @@ EEG streams and Hybrid Harmony output can be recorded using [LabRecorder](https:
 4. Click **Start**.
 ## Reading data with pyxdf
 xdf files recorded from Labrecorder can be read using [pyxdf](https://github.com/xdf-modules/pyxdf). Each recorded stream is then represented as a python dictionary. Here, we describe the output from Hybrid Harmony using the nested dictionary format according to pyxdf (unimportant dictionary entries are omitted). 
-### Connectivity values: Rvalues
+### Connectivity values: *Rvalues*
 * info
   * name: 'Rvalues'
   * type: 'Markers'
-  * channel_count (see [notes](#Notes)): [an integer number that equals to number of frequency bands(##determine-frequency-bands) times the number of connections)]
+  * channel_count (see [notes](#Notes-1)): [an integer number that equals to number of frequency bands(##determine-frequency-bands) times the number of connections)]
   * channel_format: float32
   * source_id: [a unique string representing the stream]
-  * nominal_srate (see [notes](#Notes)): 0
+  * nominal_srate (see [notes](#Notes-1)): 0
   * desc
     * mappings
-      * mapping (see [notes](#Notes)): [a dictionary describing each connection]
+      * mapping (see [notes](#Notes-1)): [a dictionary describing each connection]
 * time_stamps: [a vector representing time stamps]
 * time_series: [a matrix of shape (n_timestamps, channel_count)]
-#### Notes
+#### Notes-1
 * *nominal_srate* is zero. This is because Hybrid Harmony output does not have a nominal sampling rate. From experience, it roughly outputs at 3 Hz. 
-* The dictionary structure corresponds to the code in [example](https://github.com/xdf-modules/pyxdf/blob/master/pyxdf/example.py). Accordingly, *mapping* layer can be accessed through stream['info']['desc'][0]['mappings'][0]['mapping'].
+* The dictionary structure corresponds to the code in [example](https://github.com/xdf-modules/pyxdf/blob/master/pyxdf/example.py). Accordingly, *mapping* layer can be accessed through 
+'''
+mapping = stream['info']['desc'][0]['mappings'][0]['mapping']
+'''
 * To recover information about *channel_count*, combine *mapping* and frequency bands (not saved here). <br /> For example, if we have three connections in *mapping*: 'from subj_A to subj_B', 'from subj_A to subj_C', 'from subj_B to subj_C', and three frequency bands: theta, alpha, beta, then we should have 9 (3x3) channels. <br /> In order, these channels are: A_to_B_theta, A_to_B_alpha, A_to_B_beta, A_to_C_theta, A_to_C_alpha, A_to_C_beta, B_to_C_theta, B_to_C_alpha, B_to_C_beta.
-### Power values: Powervals
+### Power values: *Powervals*
 * info
   * name: 'Powervalues'
   * type: 'Markers'
-  * channel_count (see [notes](#Notes)): [an integer number that equals to n_freq_bands x n_subjects x n_EEG_channel_count]
+  * channel_count (see [notes](#Notes-2)): [an integer number that equals to n_freq_bands x n_subjects x n_EEG_channel_count]
   * channel_format: float32
   * source_id: [a unique string representing the stream]
   * nominal_srate: 0
   * desc
     * subjects: [a list of strings representing subjects' IDs]
 * time_stamps: [a vector representing time stamps]
-* time_series: [a matrix of shape (n_timestamps, channel_count)]
+* time_series (see [notes](#Notes-2)): [a matrix of shape (n_timestamps, channel_count)]
+#### Notes-2
+* Since power is computed for all EEG channels, subjects, and frequency bands, *channel_count* equals to the product of all three dimensions.
+* To recover the matrix format, reshape *time_series* into (n_freq_bands, n_subjects, n_EEG_channel_count):
+'''
+time_series = stream['time_series'].reshape((n_freq_bands, n_subjects, n_EEG_channel_count))
+'''
