@@ -8,9 +8,12 @@
   * [Other options](#other-options)
   * [Start the session](#start-the-session)
   * [Stop the session](#stop-the-session)
-- [Recording Data with LabRecorder](#recording-data-with-labrecorder)
+- [Output Collection](#output-collection)
+  * [Recording data with LabRecorder](#recording-data-with-labrecorder)
+  * [Reading data with pyxdf](#reading-data-with-pyxdf)
+    + [Connectivity values: *Rvalues*](#connectivity-values---rvalues-)
+    + [Power values: *Powervals*](#power-values---powervals-)
 
-<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 # Test Session
 The following steps describe a test session using randomly generated data or pre-recorded test data. in the Test Session, users can explore HybridHarmony without connecting to headsets. Users have the option to use the default setting of HybridHarmony, by simply following steps 1,2,4,11 (**Play test data, Load EEG streams and select channels, Start the session**). Users can also customize the settings, and we provide details on the parameters below in the walkthrough. 
 ## Play test data
@@ -72,7 +75,7 @@ and then click **compute** to compute minimum and maximum of the "from file" opt
 <br /><img src="https://github.com/RhythmsOfRelating/HybridHarmony/blob/master/tutorial/add6.png"><br />
 
 # Output Collection
-## Recording Data with LabRecorder
+## Recording data with LabRecorder
 EEG streams and Hybrid Harmony output can be recorded using [LabRecorder](https://github.com/labstreaminglayer/App-LabRecorder/tree/c9a417f025552ad6b95aa747631dcd4f9d26f3b2).
 1. Download [Labrecorder release](https://github.com/labstreaminglayer/App-LabRecorder/releases/tag/v1.14.0) according to the user's system.
 2. While the analysis is running in Hybrid Harmony, open Labrecorder and select the relevant streams. In the example below, two EEG streams, connectivity values (*RValues*) and power values (*Powervals*) are selected. 
