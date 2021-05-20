@@ -1,3 +1,4 @@
+This page explains a test session walkthrough and data collection.
 # Table of Contents
 - [Test Session](#test-session)
   * [Play test data](#play-test-data)
