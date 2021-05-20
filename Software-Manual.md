@@ -97,9 +97,9 @@ xdf files recorded from Labrecorder can be read using [pyxdf](https://github.com
 #### Notes-1
 * *nominal_srate* is zero. This is because Hybrid Harmony output does not have a nominal sampling rate. From experience, it roughly outputs at 3 Hz. 
 * The dictionary structure corresponds to the code in [example](https://github.com/xdf-modules/pyxdf/blob/master/pyxdf/example.py). Accordingly, *mapping* layer can be accessed through 
-'''
+```
 mapping = stream['info']['desc'][0]['mappings'][0]['mapping']
-'''
+```
 * To recover information about *channel_count*, combine *mapping* and frequency bands (not saved here). <br /> For example, if we have three connections in *mapping*: 'from subj_A to subj_B', 'from subj_A to subj_C', 'from subj_B to subj_C', and three frequency bands: theta, alpha, beta, then we should have 9 (3x3) channels. <br /> In order, these channels are: A_to_B_theta, A_to_B_alpha, A_to_B_beta, A_to_C_theta, A_to_C_alpha, A_to_C_beta, B_to_C_theta, B_to_C_alpha, B_to_C_beta.
 ### Power values: *Powervals*
 * info
@@ -116,6 +116,6 @@ mapping = stream['info']['desc'][0]['mappings'][0]['mapping']
 #### Notes-2
 * Since power is computed for all EEG channels, subjects, and frequency bands, *channel_count* equals to the product of all three dimensions.
 * To recover the matrix format, reshape *time_series* into (n_freq_bands, n_subjects, n_EEG_channel_count):
-'''
+```
 time_series = stream['time_series'].reshape((n_freq_bands, n_subjects, n_EEG_channel_count))
-'''
+```
