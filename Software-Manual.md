@@ -80,14 +80,22 @@ EEG streams and Hybrid Harmony output can be recorded using [LabRecorder](https:
 3. Modify **Study Root** to change the destination path.
 4. Click **Start**.
 ## Reading data with pyxdf
-xdf files recorded from Labrecorder can be read using [pyxdf](https://github.com/xdf-modules/pyxdf). Each recorded stream is then represented as a python dictionary. Here, we describe the output from Hybrid Harmony using the nested dictionary format according to pyxdf. 
+xdf files recorded from Labrecorder can be read using [pyxdf](https://github.com/xdf-modules/pyxdf). Each recorded stream is then represented as a python dictionary. Here, we describe the output from Hybrid Harmony using the nested dictionary format according to pyxdf (unimportant dictionary entries are omitted). 
 ### Connectivity values: Rvalues
 * info
   * name: 'Rvalues'
   * type: 'Markers'
-  * channel_count: [an integar number that equals to number of frequency bands(##determine-frequency-bands) times the number of connections)
+  * channel_count (see [notes](#Notes)): [an integer number that equals to number of frequency bands(##determine-frequency-bands) times the number of connections)]
   * channel_format: float32
   * source_id: [a unique string representing the stream]
-  * nominal_srate: 0 (note: Hybrid Harmony output does not have a sampling rate, but 
-
+  * nominal_srate (see [notes](#Notes)): 0
+  * desc
+    *mappings
+      *mapping (see [notes](#Notes)): [a dictionary describing each connection]
+* time_stamps: [a vector representing time stamps]
+* time_series: [a matrix of shape (n_timestamps, channel_count)]
+#### Notes
+* *nominal_srate* is zero. This is because Hybrid Harmony output does not have a nominal sampling rate. From experience, it roughly outputs at 3 Hz. 
+* The dictionary structure corresponds to the code in [example](https://github.com/xdf-modules/pyxdf/blob/master/pyxdf/example.py). Accordingly, *mapping* layer can be accessed through stream['info']['desc'][0]['mappings'][0]['mapping'].
+* To recover information about *channel_count*, combine *mapping* and information about frequency bands (not saved in .xdf). 
 ### Power values: Powervals
