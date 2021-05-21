@@ -89,7 +89,7 @@ xdf files recorded from Labrecorder can be read using [pyxdf](https://github.com
 * info
   * name: 'Rvalues'
   * type: 'Markers'
-  * channel_count (see [notes](#Notes-1)): [an integer number that equals to number of frequency bands(##determine-frequency-bands) times the number of connections)]
+  * channel_count (see [notes](#Notes-1)): [an integer number that equals to number of frequency bands(## determine-frequency-bands) times the number of connections)]
   * channel_format: float32
   * source_id: [a unique string representing the stream]
   * nominal_srate (see [notes](#Notes-1)): 0
